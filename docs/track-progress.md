@@ -21,7 +21,7 @@
 | 6 | Direktori di UI + Integrasi | 0,5–1 hari | ✅ | 2026-12-18 | 2026-12-18 | `DirectoryPage`, `DirectorySearch`, pembanding fingerprint manual, scan UI UX §9.9 (60 test FE + 8 test BE hijau) | Setelah Fase 2 dan 3 |
 | 7 | Pengujian Penerimaan | 1 hari | 🟦 | 2026-12-18 | | Chromium E2E (S1/S2/S3a), OpenSSL, `node:crypto`, `tsc`, `eslint` lulus; menunggu uji manual Edge/Firefox & screenshot | |
 | 8a | Deliverable Wajib | 1–1,5 hari | 🟦 | 2026-12-18 | | `README.md`, `fixtures/`, draf `docs/laporan-teknis.md` selesai; menunggu rekaman video demo & screenshot 3 browser dari pengguna | |
-| 8b | Deploy HTTPS | — | ⬜ | | | Lewati bila pengampu menyetujui demo lokal |
+| 8b | Deploy HTTPS | — | 🟦 | 2026-12-18 | | Frontend HTTPS (`https://kripto-proyek-uas.vercel.app`) & uji S1/S2/S3a di Chromium lulus; backend SQLite belum dideploy (butuh host Node bervolume persisten) |
 
 **Progres keseluruhan:** 7 / 10 fase selesai
 
@@ -202,11 +202,11 @@ Setiap modul ditulis bersama unit test-nya.
 
 ### Fase 8b — Deploy HTTPS (opsional, sesuai konfirmasi pengampu)
 
-- [ ] Frontend: `vite build` → hosting statis HTTPS dengan fallback SPA
-- [ ] Backend: satu instans Node + volume persisten SQLite; set `FRONTEND_ORIGIN`, `TRUST_PROXY`
-- [ ] Uji ulang tiga skenario pada URL ter-deploy
+- [x] Frontend: `vite build` → hosting statis HTTPS dengan fallback SPA *(terdeploy di `https://kripto-proyek-uas.vercel.app` via `frontend/vercel.json`, HTTP 200 untuk `/` & `/verifikasi`)*
+- [ ] Backend: satu instans Node + volume persisten SQLite; set `FRONTEND_ORIGIN`, `TRUST_PROXY` *(belum dideploy; Vercel serverless bersifat ephemeral sehingga SQLite direktori perlu host Node bervolume persisten)*
+- [x] Uji ulang tiga skenario pada URL ter-deploy *(S1 `VALID`, S2 `TIDAK VALID`, S3a `TIDAK VALID`, pembuatan kunci `/kunci`, dan fallback `ERR-16` di `/direktori` lulus di Chromium pada `https://kripto-proyek-uas.vercel.app`)*
 
-→ ⬜
+→ 🟦 *(frontend HTTPS aktif & terverifikasi; backend direktori belum dideploy)*
 
 ---
 
@@ -218,7 +218,7 @@ Setiap modul ditulis bersama unit test-nya.
 - [x] Network capture membuktikan private key, dokumen, dan signature tidak pernah dikirim
 - [x] Signature `.sig.json` dapat diverifikasi di sesi baru
 - [ ] README, fixture demo, video, dan laporan tersedia *(README, fixture, dan draf laporan tersedia; video & PDF final menunggu input manual pengguna)*
-- [ ] Deploy HTTPS tersedia (bila disyaratkan)
+- [ ] Deploy HTTPS tersedia (bila disyaratkan) *(frontend HTTPS tersedia di `https://kripto-proyek-uas.vercel.app`; backend direktori SQLite belum dideploy)*
 
 ---
 
@@ -264,3 +264,4 @@ Dikerjakan hanya bila ada waktu sisa; tidak memengaruhi kriteria Ov §14.
 | 2026-12-18 | 6 | Implementasi `DirectorySearch`, `directoryUtils`, `DirectoryPage`, pembanding fingerprint manual (FR-03.15), integrasi navigasi ke `/verifikasi`, serta uji scan statis TSX UX §9.9/UX-AC-13 (60 test FE + 8 test BE hijau) | Pencarian dikirim saat Enter/klik "Cari" (hemat rate limit). | Mulai Fase 7 (Pengujian Penerimaan) |
 | 2026-12-18 | 7 | Pengujian penerimaan: OpenSSL 3.5.9 (91 B DER = `7e4ad5a8…93e4`, impor kunci ke Web Crypto), `node:crypto` P1363, E2E Chromium (360 px OK, `/kunci`, `/direktori`, `/tanda-tangan`, `/verifikasi` S1/S2/S3a), audit storage/network, `tsc`/`eslint` bersih | Edge & Firefox + screenshot manual tetap ditandai `⬜` untuk dijalankan di desktop pengguna. | Uji manual Edge/Firefox; lanjut Fase 8a (Deliverable) |
 | 2026-12-18 | 8a | Membuat `README.md` (instalasi, env, menjalankan, test, fixture, status OA-01/OA-02, keterbatasan, catatan deploy) dan draf `docs/laporan-teknis.md` (≤ 5 halaman); memverifikasi seluruh suite test (`60` FE + `8` BE), `tsc`, `eslint`, dan `build` | Video demo (≤ 5 menit) dan penyisipan screenshot 3 browser ke laporan PDF memerlukan tindakan manual pengguna; Fase 8b menunggu konfirmasi pengampu. | Rekam video demo, uji Edge/Firefox, ekspor laporan |
+| 2026-12-18 | 8b | Deploy frontend ke Vercel (`https://kripto-proyek-uas.vercel.app`) dengan `frontend/vercel.json` (SPA rewrite & header keamanan), verifikasi HTTP 200 `/verifikasi`, serta uji E2E browser (S1/S2/S3a, `/kunci`, `/direktori`) | Backend SQLite belum dideploy ke host Node bervolume persisten dan `VITE_API_BASE_URL` belum diisi, sehingga `/direktori` menampilkan `ERR-16` secara terkelola sementara alur kripto lokal berjalan penuh lewat HTTPS. | Deploy backend ke Render/Railway/Fly.io bila fitur direktori online diperlukan |
