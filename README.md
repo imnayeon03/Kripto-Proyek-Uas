@@ -2,11 +2,15 @@
 
 Prototipe aplikasi web edukatif untuk pembangkitan pasangan kunci ECDSA P-256, penandatanganan dokumen (*detached signature* JSON v1.0), verifikasi tanda tangan, dan inspeksi nilai kriptografi aktual. **Seluruh operasi kriptografi dan pemrosesan dokumen berjalan di browser menggunakan Web Crypto API (`SubtleCrypto`).** Backend hanya berfungsi sebagai direktori *public key* (Express + SQLite).
 
+- **Live Demo Frontend (HTTPS):** https://kripto-proyek-uas.vercel.app/
+- **Video Demo:** https://youtu.be/n-26RmBx6r4
+
 ---
 
 ## 1. Persyaratan Sistem
 
-- **Node.js** LTS v20+ (diuji pada Node.js `v24.10.0` dengan `npm` `11.6.1`)
+- **Node.js:** v22.6+ atau **LTS v24** (diuji pada Node.js `v24.10.0` dengan `npm` `11.6.1`; `backend` memakai *native TypeScript execution* pada `npm run dev`, sedangkan pada Node v20 gunakan `npm run build && npm start`)
+- **Git** (opsional, untuk *clone* repositori)
 - **Browser target:** Chrome, Edge, atau Firefox versi stabil terbaru dalam *secure context* (`https://` atau `http://localhost`)
 
 ---
@@ -18,7 +22,7 @@ Prototipe aplikasi web edukatif untuk pembangkitan pasangan kunci ECDSA P-256, p
 ├─ frontend/    # SPA React + TypeScript + Vite + Tailwind CSS + Web Crypto (src/crypto/)
 ├─ backend/     # REST API Express + TypeScript + better-sqlite3 (hanya data publik)
 ├─ fixtures/    # Dokumen uji, kunci uji (HANYA UNTUK UJI), dan sample.sig.json
-├─ docs/        # Dokumen spesifikasi, rencana implementasi, pelacak progres, draf laporan
+├─ docs/        # Dokumen spesifikasi, rencana implementasi, pelacak progres, laporan teknis (.md & .docx)
 └─ README.md
 ```
 
@@ -26,16 +30,49 @@ Prototipe aplikasi web edukatif untuk pembangkitan pasangan kunci ECDSA P-256, p
 
 ## 3. Instalasi & Variabel Lingkungan
 
-Instal dependensi memakai lockfile (`npm ci`):
+### Langkah 1 — Clone Repositori
+
+```bash
+git clone https://github.com/imnayeon03/Kripto-Proyek-Uas.git
+cd Kripto-Proyek-Uas
+```
+
+### Langkah 2 — Instal Dependensi (`frontend` & `backend`)
+
+Instal seluruh dependensi memakai lockfile (`npm ci`) di masing-masing direktori:
+
+**Linux / macOS / Git Bash:**
 
 ```bash
 cd frontend && npm ci
 cd ../backend && npm ci
+cd ..
 ```
 
-> **Catatan Windows PowerShell:** jika kebijakan eksekusi PowerShell memblokir `npm.ps1`, gunakan `npm.cmd` (mis. `npm.cmd ci`, `npm.cmd test`).
+**Windows PowerShell** *(jika `npm.ps1` diblokir oleh ExecutionPolicy, gunakan `npm.cmd`)*:
+
+```powershell
+npm.cmd --prefix frontend ci
+npm.cmd --prefix backend ci
+```
+
+### Langkah 3 — Siapkan Berkas Konfigurasi (`.env`)
 
 Salin berkas contoh konfigurasi lingkungan sebelum menjalankan aplikasi:
+
+**Linux / macOS / Git Bash:**
+
+```bash
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
+```
+
+**Windows PowerShell:**
+
+```powershell
+Copy-Item backend\.env.example backend\.env
+Copy-Item frontend\.env.example frontend\.env
+```
 
 ### Backend (`backend/.env.example` → `backend/.env`)
 
@@ -59,17 +96,22 @@ Salin berkas contoh konfigurasi lingkungan sebelum menjalankan aplikasi:
 
 ## 4. Menjalankan Aplikasi (Lokal)
 
-1. Jalankan backend API (terminal 1):
+1. Jalankan backend API (terminal 1 — folder `backend/`):
    ```bash
    cd backend
    npm run dev
    ```
-2. Jalankan frontend SPA (terminal 2):
+   *(Di Windows PowerShell gunakan `npm.cmd run dev`. Jika memakai Node v20, jalankan `npm run build && npm start`.)*
+   Endpoint *health check* akan aktif di `http://localhost:3000/api/v1/health`, dan basis data SQLite otomatis dibuat di `backend/data/directory.sqlite`.
+
+2. Jalankan frontend SPA (terminal 2 — folder `frontend/`):
    ```bash
    cd frontend
    npm run dev
    ```
-3. Buka `http://localhost:5173` di browser (`http://localhost` termasuk *secure context* sehingga Web Crypto aktif).
+   *(Di Windows PowerShell gunakan `npm.cmd run dev`.)*
+
+3. Buka **`http://localhost:5173`** di browser (`http://localhost` termasuk *secure context* sehingga Web Crypto aktif penuh).
 
 Build produksi:
 

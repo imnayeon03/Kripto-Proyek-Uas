@@ -196,9 +196,9 @@ Setiap modul ditulis bersama unit test-nya.
 - [x] README mencatat status OA-01 dan OA-02
 - [x] Fixture demo: dokumen asli, dokumen termodifikasi, pasangan kunci uji berlabel "HANYA UNTUK UJI", detached signature
 - [ ] Video demo ≤ 5 menit (generate → publish → sign → verify VALID → tampered → kunci salah) *(perlu direkam manual oleh pengguna; urutan demo tertulis di `README.md` §6)*
-- [ ] Laporan teknis ≤ 5 halaman: arsitektur, screenshot 3 skenario, analisis keamanan *(draf tersedia di `docs/laporan-teknis.md`; menunggu sisipan screenshot 3 browser dari Fase 7)*
+- [x] Laporan teknis ≤ 5 halaman: arsitektur, screenshot 3 skenario, analisis keamanan *(`docs/laporan-teknis.md` telah dilengkapi 3 tangkapan layar live Chromium di `docs/screenshots/`; siap diekspor ke PDF)*
 
-→ 🟦 *(tinggal rekaman video & penyisipan screenshot manual ke laporan)*
+→ 🟦 *(tinggal rekaman video & uji lintas-browser Edge/Firefox manual)*
 
 ### Fase 8b — Deploy HTTPS (opsional, sesuai konfirmasi pengampu)
 
@@ -217,7 +217,7 @@ Setiap modul ditulis bersama unit test-nya.
 - [ ] Tiga skenario menghasilkan **VALID / TIDAK VALID / TIDAK VALID** di tiga browser *(Chromium E2E lulus; Edge & Firefox menunggu uji manual)*
 - [x] Network capture membuktikan private key, dokumen, dan signature tidak pernah dikirim
 - [x] Signature `.sig.json` dapat diverifikasi di sesi baru
-- [ ] README, fixture demo, video, dan laporan tersedia *(README, fixture, dan draf laporan tersedia; video & PDF final menunggu input manual pengguna)*
+- [ ] README, fixture demo, video, dan laporan tersedia *(README, fixture, dan laporan lengkap dengan screenshot Chromium tersedia di `docs/laporan-teknis.md`; rekaman video & ekspor PDF menunggu pengguna)*
 - [ ] Deploy HTTPS tersedia (bila disyaratkan) *(frontend HTTPS tersedia di `https://kripto-proyek-uas.vercel.app`; backend direktori SQLite belum dideploy)*
 
 ---
@@ -265,3 +265,4 @@ Dikerjakan hanya bila ada waktu sisa; tidak memengaruhi kriteria Ov §14.
 | 2026-12-18 | 7 | Pengujian penerimaan: OpenSSL 3.5.9 (91 B DER = `7e4ad5a8…93e4`, impor kunci ke Web Crypto), `node:crypto` P1363, E2E Chromium (360 px OK, `/kunci`, `/direktori`, `/tanda-tangan`, `/verifikasi` S1/S2/S3a), audit storage/network, `tsc`/`eslint` bersih | Edge & Firefox + screenshot manual tetap ditandai `⬜` untuk dijalankan di desktop pengguna. | Uji manual Edge/Firefox; lanjut Fase 8a (Deliverable) |
 | 2026-12-18 | 8a | Membuat `README.md` (instalasi, env, menjalankan, test, fixture, status OA-01/OA-02, keterbatasan, catatan deploy) dan draf `docs/laporan-teknis.md` (≤ 5 halaman); memverifikasi seluruh suite test (`60` FE + `8` BE), `tsc`, `eslint`, dan `build` | Video demo (≤ 5 menit) dan penyisipan screenshot 3 browser ke laporan PDF memerlukan tindakan manual pengguna; Fase 8b menunggu konfirmasi pengampu. | Rekam video demo, uji Edge/Firefox, ekspor laporan |
 | 2026-12-18 | 8b | Deploy frontend ke Vercel (`https://kripto-proyek-uas.vercel.app`) dengan `frontend/vercel.json` (SPA rewrite & header keamanan), verifikasi HTTP 200 `/verifikasi`, serta uji E2E browser (S1/S2/S3a, `/kunci`, `/direktori`) | Backend SQLite belum dideploy ke host Node bervolume persisten dan `VITE_API_BASE_URL` belum diisi, sehingga `/direktori` menampilkan `ERR-16` secara terkelola sementara alur kripto lokal berjalan penuh lewat HTTPS. | Deploy backend ke Render/Railway/Fly.io bila fitur direktori online diperlukan |
+| 2026-12-18 | 8a | Menyusun laporan teknis lengkap (`docs/laporan-teknis.md` ≤ 5 halaman) beserta 3 tangkapan layar pengujian S1/S2/S3a dari URL produksi Vercel (`docs/screenshots/s1-valid.png`, `s2-tampered.png`, `s3-wrong-key.png`) | Tangkapan layar Chromium sudah tersemat; ekspor PDF, uji manual Edge/Firefox, dan video demo tetap dilakukan oleh pengguna. | Ekspor PDF laporan & rekam video demo |
