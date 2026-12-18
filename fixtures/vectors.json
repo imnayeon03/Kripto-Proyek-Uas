@@ -1,0 +1,36 @@
+{
+  "note": "HANYA UNTUK UJI — Test vectors dari docs/cryptography-specification.md §14",
+  "keys": {
+    "aliceFingerprint": "7e4ad5a8beb683eceade0e4b4d596a3f2bb4e200119de4b538cdd5c00daa93e4",
+    "charlieFingerprint": "c4ddc33a66d127aed8750be70c2d8f0bb86ddddc015855cf36e3903df7242d01"
+  },
+  "hashes": {
+    "empty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "millionA": "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0",
+    "original.txt": "e83421d09097ceda4cb574a9601f5fd49c1162bfc588cc1b59812292342a071d",
+    "tampered.txt": "2db8172786d21bdf3b2dff59d245be8135fab15521a52986274ab8ac11550520",
+    "other.txt": "625d20982ff0848cc2c262d4ba69fd1f196dffb908bfc2aef88b35c9fbf4f0e1",
+    "aLFbLF": "911169ddaaf146aff539f58c26c489af3b892dff0fe283c1c264c65ae5aa59a2",
+    "aCRLFbCRLF": "58055bdcc73787eb88c78d36f0b4939e9c5dc1c3ad17e25cc85a6833cf1a0cab"
+  },
+  "vec02": {
+    "signatureValue": "o6CDcVlyoW6QYUmpXK0I3xNm_L-NOHqpM4YZ97AW0iyyno79REBFWTna8-EbxW1DyXhLZcQyDKTlBcpgOHQBiA",
+    "rHex": "a3a083715972a16e906149a95cad08df1366fcbf8d387aa9338619f7b016d22c",
+    "sHex": "b29e8efd4440455939daf3e11bc56d43c9784b65c4320ca4e505ca6038740188"
+  },
+  "vec04": {
+    "byteLength": 333,
+    "sha256": "736736df89acdcd297f958a2c94db7b243e1a8b8cff33bb09d774d259ce06bcd",
+    "text": "{\"formatVersion\":\"1.0\",\"documentHash\":\"e83421d09097ceda4cb574a9601f5fd49c1162bfc588cc1b59812292342a071d\",\"hashAlgorithm\":\"SHA-256\",\"signatureAlgorithm\":\"ECDSA\",\"curve\":\"P-256\",\"timestamp\":\"2026-12-11T10:00:00.000Z\",\"signerDisplayName\":\"Alice\",\"publicKeyFingerprint\":\"7e4ad5a8beb683eceade0e4b4d596a3f2bb4e200119de4b538cdd5c00daa93e4\"}"
+  },
+  "vec04b": {
+    "signerDisplayName": "Alice \"A\" \\ Ünï",
+    "byteLength": 348,
+    "sha256": "94f159faf146a6f0187a6f116a492696d3b03ef72bfb628a1835d101ebb7cb05",
+    "text": "{\"formatVersion\":\"1.0\",\"documentHash\":\"e83421d09097ceda4cb574a9601f5fd49c1162bfc588cc1b59812292342a071d\",\"hashAlgorithm\":\"SHA-256\",\"signatureAlgorithm\":\"ECDSA\",\"curve\":\"P-256\",\"timestamp\":\"2026-12-11T10:00:00.000Z\",\"signerDisplayName\":\"Alice \\\"A\\\" \\\\ Ünï\",\"publicKeyFingerprint\":\"7e4ad5a8beb683eceade0e4b4d596a3f2bb4e200119de4b538cdd5c00daa93e4\"}"
+  },
+  "vec06": {
+    "signatureValue": "B2xcCBqeJ3QnmMdR8q7mUmrXEsVgyxe-Cb53Z-Zw2_77Cy3px5bnBDv0b6BbaQlQBAj92aUpuTdeE-1728jEGg"
+  }
+}

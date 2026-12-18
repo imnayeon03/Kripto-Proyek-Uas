@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.local
+backend/data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+coverage/
+playwright-report/
+test-results/

@@ -1,0 +1,22 @@
+{
+  "formatVersion": "1.0",
+  "documentHash": {
+    "algorithm": "SHA-256",
+    "encoding": "hex",
+    "value": "e83421d09097ceda4cb574a9601f5fd49c1162bfc588cc1b59812292342a071d"
+  },
+  "signatureAlgorithm": "ECDSA",
+  "hashAlgorithm": "SHA-256",
+  "curve": "P-256",
+  "timestamp": "2026-12-11T10:00:00.000Z",
+  "signer": {
+    "displayName": "Alice",
+    "publicKeyFingerprint": "7e4ad5a8beb683eceade0e4b4d596a3f2bb4e200119de4b538cdd5c00daa93e4",
+    "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHohUHC8B/wMoeCApfPijkSJ8nXp6\nOpbhPoZmhUrcM/csGM4UzGLWj8myl2wZH2LQnF9610XzaJw3oV4xkVeEzQ==\n-----END PUBLIC KEY-----\n"
+  },
+  "signature": {
+    "encoding": "IEEE-P1363",
+    "format": "base64url",
+    "value": "o6CDcVlyoW6QYUmpXK0I3xNm_L-NOHqpM4YZ97AW0iyyno79REBFWTna8-EbxW1DyXhLZcQyDKTlBcpgOHQBiA"
+  }
+}
